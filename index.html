@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>NeoBank - Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="app-body">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">N</div>
+        <div class="brand-text">
+          <span class="brand-name">NeoBank</span>
+          <span class="brand-subtitle">Digital</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item nav-item-active">🏠 Dashboard</a>
+        <a href="fatura.html" class="nav-item">💳 Fatura</a>
+        <a href="pix-keys.html" class="nav-item">⚡ Minhas chaves PIX</a>
+        <a href="credito.html" class="nav-item">💰 Empréstimo</a>
+        <a href="investimentos.html" class="nav-item">📈 Investimentos</a>
+        <a href="cartao.html" class="nav-item">💳 cartao</a>
+        <a href="settings.html" class="nav-item">⚙ Configurações</a>
+      </nav>
+
+      <button id="logout-btn" class="sidebar-logout">⏏ Sair</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">
+            Olá, <span id="user-name">Cliente NeoBank</span> 👋
+          </h1>
+          <p class="page-subtitle">
+            Aqui você controla tudo: saldo, PIX, cartão e investimentos.
+          </p>
+        </div>
+
+        <div class="topbar-user">
+          <button id="notify-bell" class="icon-btn bell-btn">🔔</button>
+
+          <div class="user-menu-wrapper">
+            <button id="user-menu-trigger" class="user-avatar-btn">
+              <div class="user-avatar" id="user-short-name">N</div>
+            </button>
+
+            <div id="user-menu" class="user-menu hidden">
+              <span id="menu-user-name" class="user-menu-name">Usuário</span>
+
+              <a href="settings.html">Configurações</a>
+              <a href="cartao.html">Cartão</a>
+              <a href="pix.html">Área PIX</a>
+              <a href="investimentos.html">Investimentos</a>
+
+              <button id="user-menu-logout">Sair</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- GRID PRINCIPAL -->
+      <section class="dashboard-grid">
+
+        <!-- COLUNA ESQUERDA -->
+        <div class="dashboard-col">
+
+          <!-- SALDO -->
+          <section class="card card-balance">
+            <div class="card-header">
+              <div>
+                <span class="card-label">Saldo disponível</span>
+                <h2 id="balance-amount" class="card-balance-value">R$ 0,00</h2>
+              </div>
+              <span id="balance-status" class="chip chip-success">Conta em dia</span>
+            </div>
+
+            <div class="card-footer card-footer-balance">
+              <div>
+                <span class="muted">Total investido</span>
+                <strong id="invested-amount">R$ 0,00</strong>
+              </div>
+              <div>
+                <span class="muted">Gasto no mês</span>
+                <strong id="spent-month">R$ 0,00</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- AÇÕES RÁPIDAS -->
+          <section class="card">
+            <div class="card-header">
+              <h3>Ações rápidas</h3>
+            </div>
+
+            <div class="quick-actions">
+              <button class="btn btn-primary" data-action="deposit">➕ Depositar</button>
+              <button class="btn btn-outline" data-action="withdraw">➖ Sacar</button>
+              <button class="btn btn-danger" data-action="pix">⚡ PIX</button>
+              <button class="btn btn-outline" data-action="pay-invoice">💳 Pagar Fatura</button>
+              <button class="btn btn-outline" data-action="invest">📈 Investir</button>
+            </div>
+
+            <form id="action-form" class="action-form hidden">
+              <div class="action-form-header">
+                <h4 id="action-form-title">Nova operação</h4>
+                <button type="button" id="action-form-close" class="icon-btn">✕</button>
+              </div>
+
+              <input type="hidden" id="action-type" />
+
+              <div class="form-group">
+                <label for="action-amount">Valor (R$)</label>
+                <input type="number" id="action-amount" min="0" step="0.01" required />
+              </div>
+
+              <div class="form-group">
+                <label for="action-description">Descrição</label>
+                <input type="text" id="action-description" placeholder="Ex: Depósito, Saque, PIX..." />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Confirmar operação</button>
+            </form>
+          </section>
+
+          <!-- GRÁFICO -->
+          <section class="card">
+            <div class="card-header">
+              <h3>Resumo dos últimos dias</h3>
+              <span class="muted">Entradas x Saídas</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="balance-chart"></canvas>
+            </div>
+          </section>
+        </div>
+
+        <!-- COLUNA DIREITA -->
+        <div class="dashboard-col">
+
+          
+       <!-- CARTÃO 3D -->
+<!-- CARTÃO 3D -->
+<section class="card card-transparent">
+  <div class="card-header">
+    <h3>Seu cartão NeoBank</h3>
+  </div>
+
+  <div class="card3d">
+    <div class="card3d-inner">
+
+      <!-- FRENTE -->
+      <div class="card3d-front">
+
+        <div class="card3d-row card3d-top">
+          <span class="card3d-brand">NeoBank</span>
+          <span class="card3d-chip"></span>
+        </div>
+
+        <div class="card3d-row card3d-middle">
+          <span id="card-number" class="card3d-number">•••• •••• •••• 0000</span>
+          <span class="card3d-label">virtual · crédito</span>
+        </div>
+
+        <div class="card3d-row card3d-bottom">
+          <div>
+            <span class="card3d-caption">TITULAR</span>
+            <span id="card-holder" class="card3d-holder">CLIENTE NEOBANK</span>
+          </div>
+
+          <div>
+            <span class="card3d-caption">VALIDADE</span>
+            <span class="card3d-exp">12/29</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- VERSO -->
+      <div class="card3d-back">
+        <div class="card3d-strip"></div>
+
+        <div class="card3d-cvv">CVV: •••</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+ 
+
+
+
+          <!-- INVESTIMENTOS -->
+          <section class="card">
+            <div class="card-header">
+              <h3>Carteira de investimentos</h3>
+            </div>
+
+            <ul class="invest-list">
+              <li><span>Renda fixa</span><strong id="inv-rendafixa">R$ 0,00</strong></li>
+              <li><span>Fundos</span><strong id="inv-fundos">R$ 0,00</strong></li>
+              <li><span>Cripto</span><strong id="inv-cripto">R$ 0,00</strong></li>
+            </ul>
+          </section>
+
+          <!-- EXTRATO -->
+          <section class="card">
+            <div class="card-header">
+              <h3>Extrato recente</h3>
+              <button id="clear-transactions" class="btn btn-ghost btn-sm">Limpar extrato</button>
+            </div>
+
+            <ul id="transactions-list" class="transactions-list"></ul>
+          </section>
+
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

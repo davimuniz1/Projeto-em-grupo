@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>NeoBank - Fatura</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Mesma UI do dashboard -->
+  <link rel="stylesheet" href="css/dashboard.css" />
+
+  <style>
+    /* Ajustes específicos da página de fatura */
+    .invoice-card {
+      background: var(--bg-card);
+      padding: 1.6rem;
+      border-radius: 1.2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0px 10px 25px rgba(0,0,0,.4);
+      margin-bottom: 1.5rem;
+    }
+
+    .invoice-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .invoice-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 1.5rem;
+      gap: 1rem;
+    }
+
+    .summary-item {
+      background: var(--bg-soft);
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .summary-item span {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .summary-item strong {
+      font-size: 1.3rem;
+      display: block;
+      margin-top: .3rem;
+    }
+
+    .invoice-list {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .purchase-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding: .9rem 0;
+    }
+
+    .purchase-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .purchase-desc {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .purchase-date {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    .purchase-value {
+      font-size: 1.1rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .btn-pay {
+      width: 100%;
+      margin-top: 1.5rem;
+      padding: .9rem;
+      background: var(--primary);
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      border-radius: .8rem;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn-pay:hover {
+      background: #b10710;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body class="app-body">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">N</div>
+        <div class="brand-text">
+          <span class="brand-name">NeoBank</span>
+          <span class="brand-subtitle">Digital</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">🏠 Dashboard</a>
+        <a href="fatura.html" class="nav-item nav-item-active">💳 Fatura</a>
+        <a href="pix-keys.html" class="nav-item">⚡ Minhas chaves PIX</a>
+        <a href="credito.html" class="nav-item">💰 Empréstimo</a>
+        <a href="investimentos.html" class="nav-item">📈 Investimentos</a>
+        <a href="settings.html" class="nav-item">⚙ Configurações</a>
+      </nav>
+
+      <button id="logout-btn" class="sidebar-logout">⏏ Sair</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">Sua Fatura 💳</h1>
+          <p class="page-subtitle">Aqui estão suas compras e limite disponível</p>
+        </div>
+      </header>
+
+      <!-- CONTEÚDO DA PÁGINA -->
+      <section class="dashboard-grid">
+
+        <div class="dashboard-col">
+
+          <!-- Resumo da Fatura -->
+          <div class="invoice-card">
+            <h2 class="invoice-title">Resumo da Fatura</h2>
+
+            <div class="invoice-summary">
+              <div class="summary-item">
+                <span>Fatura Atual</span>
+                <strong id="invoice-total">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Limite Total</span>
+                <strong id="invoice-limit">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Limite Disponível</span>
+                <strong id="invoice-available">R$ 0,00</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de compras -->
+          <div class="invoice-card">
+            <h2 class="invoice-title">Compras Pendentes</h2>
+
+            <div id="invoice-list" class="invoice-list"></div>
+
+            <button class="btn-pay" id="pay-invoice-btn">Pagar Fatura</button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+
+  <script>
+    // Carrega compras do app.js
+    const purchases = JSON.parse(localStorage.getItem("creditPurchases") || "[]");
+    const limit = parseFloat(localStorage.getItem("cardLimit")) || 2000;
+
+    function money(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function renderInvoice() {
+      const list = document.getElementById("invoice-list");
+
+      const open = purchases.filter(p => p.paid === false);
+      const total = open.reduce((s, p) => s + p.value, 0);
+      const available = limit - total;
+
+      document.getElementById("invoice-total").textContent = money(total);
+      document.getElementById("invoice-limit").textContent = money(limit);
+      document.getElementById("invoice-available").textContent = money(available);
+
+      list.innerHTML = "";
+
+      if (open.length === 0) {
+        list.innerHTML = `<p class="empty">Nenhuma compra pendente ✔</p>`;
+        return;
+      }
+
+      open.forEach(p => {
+        list.innerHTML += `
+          <div class="purchase-item">
+            <div class="purchase-info">
+              <span class="purchase-desc">${p.desc}</span>
+              <span class="purchase-date">${p.date}</span>
+            </div>
+            <span class="purchase-value">${money(p.value)}</span>
+          </div>
+        `;
+      });
+    }
+
+    renderInvoice();
+
+    // pagar fatura
+    document.getElementById("pay-invoice-btn").addEventListener("click", () => {
+      let open = purchases.filter(p => !p.paid);
+      const total = open.reduce((s,p)=>s+p.value,0);
+
+      if (total === 0) {
+        alert("Nenhuma fatura para pagar.");
+        return;
+      }
+
+      let balance = parseFloat(localStorage.getItem("balance")) || 0;
+
+      if (balance < total) {
+        alert("Saldo insuficiente.");
+        return;
+      }
+
+      // desconta saldo
+      balance -= total;
+      localStorage.setItem("balance", balance);
+
+      // marca compras como pagas
+      purchases.forEach(p => p.paid = true);
+      localStorage.setItem("creditPurchases", JSON.stringify(purchases));
+
+      alert("Fatura paga com sucesso!");
+      renderInvoice();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>NeoBank - Empréstimo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/credito.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="app-body">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">N</div>
+        <div class="brand-text">
+          <span class="brand-name">NeoBank</span>
+          <span class="brand-subtitle">Digital</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">🏠 Dashboard</a>
+        <a href="fatura.html" class="nav-item">💳 Fatura</a>
+        <a href="pix-keys.html" class="nav-item">⚡ Minhas Chaves PIX</a>
+        <a href="settings.html" class="nav-item">⚙ Configurações</a>
+        <a href="credito.html" class="nav-item nav-item-active">💰 Empréstimo</a>
+      </nav>
+
+      <button id="logout-btn" class="sidebar-logout">⏏ Sair</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <h1 class="page-title">Simulador de Empréstimo</h1>
+      <p class="page-subtitle">Escolha o valor, parcelas e veja os detalhes antes de contratar.</p>
+
+      <section class="credito-container">
+
+        <!-- SIMULADOR -->
+        <div class="credito-sim">
+          <h2 class="section-title">Simulação</h2>
+
+          <div class="form-group">
+            <label>Valor desejado (R$)</label>
+            <input id="loan-value" type="number" min="100" step="50" placeholder="Ex: 1.000">
+          </div>
+
+          <div class="form-group">
+            <label>Parcelas</label>
+            <select id="loan-installments">
+              <option value="6">6x</option>
+              <option value="12">12x</option>
+              <option value="18">18x</option>
+              <option value="24">24x</option>
+            </select>
+          </div>
+
+          <button id="simulate-btn" class="btn-primary btn-full">
+            Simular Empréstimo
+          </button>
+
+          <div id="sim-result" class="sim-result hidden">
+            <h3>Resumo da Simulação</h3>
+
+            <p><strong>Valor solicitado:</strong> <span id="sim-value"></span></p>
+            <p><strong>Parcelas:</strong> <span id="sim-parc"></span></p>
+            <p><strong>Parcela (R$):</strong> <span id="sim-parc-value"></span></p>
+            <p><strong>Total final:</strong> <span id="sim-total"></span></p>
+
+            <button id="hire-btn" class="btn-danger btn-full">
+              Contratar Empréstimo
+            </button>
+          </div>
+        </div>
+
+        <!-- PAINEL LATERAL -->
+        <div class="credito-info">
+          <h2 class="section-title">Resumo Geral</h2>
+
+          <ul class="info-list">
+            <li><span>Total devido:</span> <strong id="loan-total-due">R$ 0,00</strong></li>
+            <li><span>Empréstimos ativos:</span> <strong id="loan-active">0</strong></li>
+            <li><span>Último empréstimo:</span> <strong id="loan-last">Nenhum</strong></li>
+          </ul>
+
+          <h3 class="section-title" style="margin-top: 1rem;">Histórico</h3>
+          <ul id="loan-history" class="loan-history"></ul>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- IMPORTANTE: utils primeiro, depois credito.js com ?v=3 -->
+  <script src="js/utils.js" defer></script>
+<script src="js/credito.js" defer></script>
+
+
+
+</body>
+</html>

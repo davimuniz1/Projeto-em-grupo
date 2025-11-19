@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>NeoBank - Cartão</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/cartao.css">
+</head>
+
+<body class="app-body">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">N</div>
+        <div class="brand-text">
+          <span class="brand-name">NeoBank</span>
+          <span class="brand-subtitle">Digital</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">🏠 Dashboard</a>
+        <a href="fatura.html" class="nav-item">💳 Fatura</a>
+        <a href="pix-keys.html" class="nav-item">⚡ Minhas chaves PIX</a>
+        <a href="credito.html" class="nav-item">💰 Empréstimo</a>
+        <a href="cartao.html" class="nav-item nav-item-active">💳 Cartão</a>
+        <a href="settings.html" class="nav-item">⚙ Configurações</a>
+      </nav>
+
+      <button id="logout-btn" class="sidebar-logout">⏏ Sair</button>
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <h1 class="page-title">Cartão de Crédito</h1>
+      <p class="page-subtitle">Gerencie suas compras, limite e fatura.</p>
+
+      <div class="cartao-container">
+
+        <!-- CARTÃO 3D -->
+        <section class="card cartao-card">
+          <h3>Cartão Virtual</h3>
+
+          <div class="card3d">
+            <div class="card3d-inner">
+              <div class="card3d-front">
+                <div class="card3d-row card3d-top">
+                  <span class="card3d-brand">NeoBank</span>
+                  <span class="card3d-chip"></span>
+                </div>
+                <div class="card3d-row card3d-middle">
+                  <span id="card-number" class="card3d-number">•••• •••• •••• 0000</span>
+                  <span class="card3d-label">virtual · crédito</span>
+                </div>
+                <div class="card3d-row card3d-bottom">
+                  <div>
+                    <span class="card3d-caption">TITULAR</span>
+                    <span id="card-holder" class="card3d-holder">CLIENTE NEOBANK</span>
+                  </div>
+                  <div>
+                    <span class="card3d-caption">VALIDADE</span>
+                    <span class="card3d-exp">12/29</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card3d-back">
+                <div class="card3d-strip"></div>
+                <div class="card3d-cvv">CVV: •••</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AÇÕES DO CARTÃO -->
+        <section class="card card-actions">
+          <h3>Ações do cartão</h3>
+
+          <button class="btn btn-primary" id="btn-comprar">🛒 Fazer compra</button>
+          <button class="btn btn-danger" id="btn-ver-fatura">📄 Ver fatura</button>
+          <button class="btn btn-outline" id="btn-bloquear">🔒 Bloquear cartão</button>
+
+        </section>
+
+        <!-- INFORMAÇÕES -->
+        <section class="card card-info">
+          <h3>Informações</h3>
+
+          <ul class="cartao-info-list">
+            <li><span>Limite total:</span> <strong id="limite-total">R$ 0,00</strong></li>
+            <li><span>Limite disponível:</span> <strong id="limite-disponivel">R$ 0,00</strong></li>
+            <li><span>Fatura atual:</span> <strong id="fatura-atual">R$ 0,00</strong></li>
+          </ul>
+
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+<script src="js/utils.js"></script>
+<script src="js/cartao.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+/* ====== LAYOUT GERAL ====== */
+.credito-container {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+/* TITULOS */
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: .8rem;
+}
+
+/* ====== SIMULAÇÃO ====== */
+.credito-sim {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  margin-bottom: .3rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+input, select {
+  background: var(--bg-soft);
+  color: var(--text);
+  padding: .7rem 1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+input:focus, select:focus {
+  outline: 1px solid var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-full {
+  width: 100%;
+  border-radius: 10px;
+  padding: .8rem;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: .6rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* RESULTADO DA SIMULAÇÃO */
+.sim-result {
+  background: rgba(229, 9, 20, 0.1);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-top: 1rem;
+  border: 1px solid var(--primary-soft);
+}
+
+.sim-result p {
+  margin: .3rem 0;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ====== PAINEL LATERAL ====== */
+.credito-info {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: .4rem 0;
+  font-size: 1rem;
+}
+
+.loan-history {
+  list-style: none;
+  padding: 0;
+  margin-top: .7rem;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+
+/* Cada item do histórico */
+.loan-item {
+  background: var(--bg-soft);
+  padding: .8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: .7rem;
+}
+
+.loan-item strong {
+  color: var(--primary-strong);
+}
+
+.pay-btn {
+  margin-top: .6rem;
+  background: var(--primary);
+  color: #fff;
+  padding: .5rem .8rem;
+  font-size: .9rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.paid {
+  color: var(--success);
+  font-weight: bold;
+}
+
+/* RESPONSIVO */
+@media (max-width: 880px) {
+  .credito-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* Correção: garantir que nada fique por cima do botão */
+#simulate-btn,
+#hire-btn {
+  position: relative;
+  z-index: 20;
+  pointer-events: auto !important;
+}
+
+.credito-sim * {
+  pointer-events: auto !important;
+}
+
+.credito-sim {
+  position: relative;
+  z-index: 10;
+}
+/* desbloqueia clique 100% */
+.credito-sim,
+.credito-sim * {
+  pointer-events: auto !important;
+  z-index: 999999 !important;
+  position: relative !important;
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>NeoBank – Investimentos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/invest.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="app-body">
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">N</div>
+      <div class="brand-text">
+        <span class="brand-name">NeoBank</span>
+        <span class="brand-subtitle">Digital</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">🏠 Dashboard</a>
+      <a href="fatura.html" class="nav-item">💳 Fatura</a>
+      <a href="pix-keys.html" class="nav-item">⚡ Minhas chaves PIX</a>
+      <a href="settings.html" class="nav-item">⚙ Configurações</a>
+      <a href="investimentos.html" class="nav-item nav-item-active">📈 Investimentos</a>
+    </nav>
+
+    <button id="logout-btn" class="sidebar-logout">⏏ Sair</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <h1 class="page-title">Investimentos</h1>
+    <p class="page-subtitle">Veja sua carteira, evolução e distribuição.</p>
+
+    <section class="invest-grid">
+
+      <!-- CARD TOTAL -->
+      <div class="invest-card">
+        <h3>Total investido</h3>
+        <h2 id="inv-total" class="inv-value">R$ 0,00</h2>
+        <span id="inv-rentabilidade" class="rentabilidade-pos">
+          +0,00%
+        </span>
+      </div>
+
+      <!-- GRÁFICO DE PIZZA -->
+      <div class="invest-card">
+        <h3>Distribuição</h3>
+        <canvas id="pie-invest"></canvas>
+      </div>
+
+      <!-- GRÁFICO DE LINHA -->
+      <div class="invest-card wide">
+        <h3>Evolução dos Investimentos</h3>
+        <canvas id="line-evolucao"></canvas>
+      </div>
+
+      <!-- LISTA DE ATIVOS -->
+      <div class="invest-card wide">
+        <h3>Carteira detalhada</h3>
+
+        <ul id="invest-list" class="ativos-list"></ul>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/invest.js"></script>
+
+</body>
+</html>

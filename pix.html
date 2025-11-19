@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Área PIX - NeoBank</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="page-body">
+  <main class="page-shell">
+
+    <h1 class="page-title">⚡ Área PIX</h1>
+    <p class="page-subtitle">
+      Saldo em conta: <strong id="pix-balance">R$ 0,00</strong>
+    </p>
+
+    <!-- ENVIAR PIX -->
+    <section class="page-card">
+      <h2>Enviar PIX</h2>
+      <p class="page-card-text">Envie um PIX para alguém e o valor será debitado do seu saldo.</p>
+
+      <form id="pix-send-form" class="page-form">
+        <div class="form-group">
+          <label for="pix-send-amount">Valor (R$)</label>
+          <input type="number" id="pix-send-amount" min="0" step="0.01" required />
+        </div>
+
+        <div class="form-group">
+          <label for="pix-send-desc">Para quem?</label>
+          <input type="text" id="pix-send-desc" placeholder="Ex: PIX para João, aluguel, mercado..." />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enviar PIX</button>
+      </form>
+    </section>
+
+    <!-- RECEBER PIX -->
+    <section class="page-card">
+      <h2>Receber PIX</h2>
+      <p class="page-card-text">Simule um PIX recebido (entrada na sua conta).</p>
+
+      <form id="pix-receive-form" class="page-form">
+        <div class="form-group">
+          <label for="pix-receive-amount">Valor (R$)</label>
+          <input type="number" id="pix-receive-amount" min="0" step="0.01" required />
+        </div>
+
+        <div class="form-group">
+          <label for="pix-receive-desc">De quem?</label>
+          <input type="text" id="pix-receive-desc" placeholder="Ex: Salário, transferência, prêmio..." />
+        </div>
+
+        <button type="submit" class="btn btn-outline">Registrar PIX recebido</button>
+      </form>
+    </section>
+
+    <!-- HISTÓRICO PIX -->
+    <section class="page-card">
+      <h2>Histórico de PIX</h2>
+      <ul id="pix-history" class="simple-list">
+        <!-- preenchido via JS -->
+      </ul>
+    </section>
+
+    <a href="index.html" class="btn btn-outline">← Voltar para o Dashboard</a>
+
+  </main>
+
+  <script src="js/pix.js"></script>
+</body>
+</html>

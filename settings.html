@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Configurações - NeoBank</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body class="page-body">
+  <main class="page-shell">
+
+    <h1 class="page-title">⚙ Configurações da conta</h1>
+
+    <section class="page-card">
+      <h2>Alterar nome</h2>
+      <input id="new-name" type="text" placeholder="Novo nome"/>
+      <button id="save-name" class="btn btn-primary">Salvar nome</button>
+    </section>
+
+    <section class="page-card">
+      <h2>Alterar senha</h2>
+      <input id="old-pass" type="password" placeholder="Senha atual"/>
+      <input id="new-pass" type="password" placeholder="Nova senha"/>
+      <button id="save-pass" class="btn btn-primary">Salvar nova senha</button>
+    </section>
+
+    <section class="page-card danger">
+      <h2>Excluir conta</h2>
+      <button id="delete-account" class="btn btn-danger">Excluir minha conta</button>
+    </section>
+
+    <a href="index.html" class="btn btn-outline">← Voltar</a>
+
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

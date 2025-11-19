@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Chaves PIX - NeoBank</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+  <link rel="stylesheet" href="css/pix-keys.css">
+</head>
+<body class="page-body">
+
+  <main class="page-shell">
+    <h1 class="page-title">⚡ Chaves PIX</h1>
+
+    <section class="page-card">
+      <h2>Minhas chaves</h2>
+      <ul id="pix-list" class="simple-list"></ul>
+    </section>
+
+    <section class="page-card">
+      <h2>Adicionar nova chave</h2>
+
+      <select id="pix-type">
+        <option value="email">E-mail</option>
+        <option value="cpf">CPF</option>
+        <option value="telefone">Telefone</option>
+        <option value="aleatoria">Aleatória</option>
+      </select>
+
+      <input id="pix-value" type="text" placeholder="Valor da chave"/>
+
+      <button id="add-key" class="btn btn-primary">Adicionar</button>
+    </section>
+
+    <a href="index.html" class="btn btn-outline">← Voltar</a>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/pixkeys.js"></script>
+  <script src="js/pix-keys.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Criar conta - NeoBank</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-header">
+        <div class="brand-logo">N</div>
+        <div>
+          <h1>Criar conta</h1>
+          <p>Leva menos de 2 minutos.</p>
+        </div>
+      </div>
+
+      <form id="register-form" class="auth-form">
+        <div class="form-group">
+          <label for="reg-name">Nome completo</label>
+          <input type="text" id="reg-name" required placeholder="Seu nome completo" />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">E-mail</label>
+          <input type="email" id="reg-email" required placeholder="voce@exemplo.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Senha</label>
+          <input type="password" id="reg-password" required minlength="4" placeholder="Crie uma senha" />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password-confirm">Confirmar senha</label>
+          <input type="password" id="reg-password-confirm" required minlength="4" placeholder="Repita a senha" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Criar conta
+        </button>
+
+        <p class="auth-hint">
+          Já tem conta?
+          <a href="login.html">Entrar</a>
+        </p>
+
+        <p id="register-error" class="auth-error hidden"></p>
+      </form>
+    </section>
+
+    <section class="auth-side">
+      <h2>Seu banco na palma da mão.</h2>
+      <p>NeoBank é simples, rápido e com tudo o que você espera de um banco moderno.</p>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

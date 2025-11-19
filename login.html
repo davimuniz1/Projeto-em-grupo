@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - NeoBank</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-header">
+        <div class="brand-logo">N</div>
+        <div>
+          <h1>NeoBank</h1>
+          <p>Entre para acessar seu banco digital.</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" required placeholder="voce@exemplo.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" required placeholder="Sua senha" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Entrar
+        </button>
+
+        <p class="auth-hint">
+          Ainda não tem conta?
+          <a href="register.html">Criar conta</a>
+        </p>
+
+        <p id="login-error" class="auth-error hidden"></p>
+      </form>
+    </section>
+
+    <section class="auth-side">
+      <h2>Banco 100% digital.</h2>
+      <p>Controle saldo, PIX, cartão e investimentos em um painel único, moderno e seguro.</p>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
